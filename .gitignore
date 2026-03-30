@@ -1,0 +1,8 @@
+/target/
+/.settings/
+/.project
+/.classpath
+/.idea/
+/bin/
+.DS_Store
+/wildfly-39.0.1.Final/
