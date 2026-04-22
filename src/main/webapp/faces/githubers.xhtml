@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core">
+<h:body>
+    <ui:composition template="/faces/template.xhtml">
+        <ui:define name="pageTitle">
+            Githubers
+        </ui:define>
+
+        <ui:define name="contents">
+            <h2>Githubers list</h2>
+
+            <h:panelGroup id="githubersList" layout="block">
+                <ui:repeat value="#{githubersController.allGithubers}" var="githuber">
+                    <div style="margin-bottom: 10px;">
+                        <h:outputText value="#{githuber.login}" />
+
+                        <h:form style="display:inline; margin-left:10px;">
+                            <h:commandButton value="Untrack">
+                                <f:ajax listener="#{githubersController.untrack(githuber.login)}"
+                                        render="githubersList" />
+                            </h:commandButton>
+                        </h:form>
+                    </div>
+                </ui:repeat>
+            </h:panelGroup>
+        </ui:define>
+    </ui:composition>
+</h:body>
+</html>

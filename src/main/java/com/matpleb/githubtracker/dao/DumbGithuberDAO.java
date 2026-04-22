@@ -23,4 +23,9 @@ public class DumbGithuberDAO implements GithuberDAO {
     public List<Githuber> getGithubers() {
         return githubers;
     }
+    
+    @Override
+    public void saveGithuber(Githuber githuber) {
+    	throw new UnsupportedOperationException();
+    }
 }
