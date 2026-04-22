@@ -1,19 +1,23 @@
 # Githubtracker
 
-Githubtracker is a Java web application built to pratice **CDI (Contexts and Dependency Injection)** with layered architecture based on **DAO**, **Service**, and **Servlet**.
+Githubtracker is a Java web application built to practice **CDI (Contexts and Dependency Injection)**, **JSF**, **Facelets**, and layered architecture based on **DAO**, **Service**, and **Controller**.
 
-The application displays a list of GitHub users called *Githubers* on JSP page.
-It was developed as part of a Java training exercice to understand dependency injection, bean lifecycle, and deployment on a **Full EE server**.
+The application displays a list of GitHub users called *Githubers*, allows adding a new GitHub user, and removing a user from the list with **Ajax**.
+
+It was developed as part of a Java training exercise to understand dependency injection, bean lifecycle, JSF pages, Facelets templating, and deployment on a **Full EE server**.
 
 ---
 
 ## Features
 
 - Display a list of Githubers
-- Use a `DAO`layer to encapsulate data access
+- Track a new GitHub user
+- Remove a Githuber from the list with `f:ajax`
+- Use a `DAO` layer to encapsulate data access
 - Use a `Service` layer for business logic
-- Use CDI with `@Inject` and `@Dependent`
-- Render data through a Servlet and a JSP page
+- Use CDI with `@Inject`, `@Dependent`, `@ApplicationScoped`
+- Render data through **JSF pages**
+- Use **Facelets templating**
 - Deploy the application on **WildFly**
 
 ---
@@ -22,18 +26,21 @@ It was developed as part of a Java training exercice to understand dependency in
 
 The project is organized into several layers:
 
-- **DAO layer**
-  Handles data access and provides the list of Githubers
-  
-- **Service layer**
+- **DAO layer**  
+  Handles data access and stores Githubers in memory
+
+- **Service layer**  
   Contains business logic and interacts with the DAO
-  
-- **Controller layer**
-  Contains the Servlet that handles HTTP requests and forwards data to the JSP
-  
-- **View layer**
-  JSP page that displays the Githubers list
-  
+
+- **Controller layer**  
+  Contains JSF managed beans such as `GithubersController` and `TrackController`
+
+- **View layer**  
+  JSF pages built with Facelets:
+  - `githubers.xhtml`
+  - `track.xhtml`
+  - `template.xhtml`
+
 ---
 
 ## Technologies Used
@@ -42,10 +49,11 @@ The project is organized into several layers:
 - Maven
 - Jakarta CDI
 - Jakarta Servlet
-- JSP 
-- JSTL
+- Jakarta Faces (JSF)
+- Facelets
+- JSP / JSTL
 - WildFly 39
-- Eclpise
+- Eclipse
 
 ---
 
@@ -58,34 +66,39 @@ This project was built to practice:
 - Separation of concerns
 - DAO pattern
 - Service layer architecture
+- JSF Expression Language (`#{...}`)
+- Facelets templating
+- Ajax with `f:ajax`
 - WAR packaging and deployment on an application server
 
 ---
 
 ## How It Works
 
-1. The client sends a request to `/Githubtracker/githubers`
-2. `GithubersServlet` handles the request
-3. The servlet uses `GithubersService`
-4. `GithubersService` receives its dependency through CDI injection
-5. The service calls `GithuberDAO`
-6. `DumbGithuberDAO` returns a static list of Githubers
-7. The servlet forwards the data to `githubers.jsp`
-8. The JSP displays the list in the browser
+1. The client opens `/Githubtracker/faces/githubers.jsf`
+2. `GithubersController` provides the list of Githubers
+3. `GithubersService` interacts with `MemoryGithuberDAO`
+4. JSF renders the page `githubers.xhtml`
+5. The user can open `track.jsf` to add a new Githuber
+6. `TrackController` handles the form submission
+7. The user can remove a Githuber with the **Untrack** button
+8. `f:ajax` refreshes only the Githubers list without reloading the whole page
 
 ---
 
-## CDI configuration
+## CDI Configuration
 
 The project uses CDI annotations such as:
 
 - `@Inject`
 - `@Dependent`
+- `@ApplicationScoped`
+- `@Named`
 
 A `beans.xml` file is present in:
 
 ```text
-src/main/WEB-INF/beans.xml
+src/main/webapp/WEB-INF/beans.xml
 ```
 
 ---

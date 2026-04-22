@@ -1,9 +1,8 @@
 package com.matpleb.githubtracker.service;
 
-import com.matpleb.githubtracker.dao.GithuberDAO;
-
+import com.matpleb.githubtracker.dao.InMemory;
+import com.matpleb.githubtracker.dao.MemoryGithuberDAO;
 import com.matpleb.githubtracker.model.Githuber;
-
 import jakarta.enterprise.context.Dependent;
 import jakarta.inject.Inject;
 import java.util.List;
@@ -11,10 +10,10 @@ import java.util.List;
 @Dependent
 public class GithubersService {
 
-    private final GithuberDAO dao;
+    private final MemoryGithuberDAO dao;
 
     @Inject
-    public GithubersService(GithuberDAO dao) {
+    public GithubersService(@InMemory MemoryGithuberDAO dao) {
         this.dao = dao;
     }
 
@@ -31,6 +30,13 @@ public class GithubersService {
     }
 
     public void track(String login) {
-        // TODO
+        Githuber githuber = dao.parseGithuber(login);
+        if (githuber != null) {
+            dao.saveGithuber(githuber);
+        }
+    }
+    
+    public void untrack(String login) {
+    	dao.removeGithuber(login);
     }
 }

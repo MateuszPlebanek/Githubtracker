@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core">
+<h:body>
+    <ui:composition template="/faces/template.xhtml">
+        <ui:define name="pageTitle">
+            Track Githuber
+        </ui:define>
+
+        <ui:define name="contents">
+            <h2>Track a new githuber</h2>
+
+            <h:form>
+                <h:messages />
+
+                <h:outputLabel for="login" value="Login GitHub :" />
+                <br />
+
+                <h:inputText id="login" value="#{trackController.login}" required="true">
+                    <f:validateRequired />
+                    <f:validateLength maximum="39" />
+                    <f:validateRegex pattern="[a-zA-Z0-9][a-zA-Z0-9-]*" />
+                </h:inputText>
+
+                <br /><br />
+
+                <h:commandButton value="Track" action="#{trackController.track}" />
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</h:body>
+</html>

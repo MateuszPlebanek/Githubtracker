@@ -10,6 +10,10 @@
 <body>
     <h1>Githubers list</h1>
 
+    <p>
+        <a href="${pageContext.request.contextPath}/track">Track a new Githuber</a>
+    </p>
+
     <ul>
         <c:forEach var="githuber" items="${githubers}">
             <li>${githuber.login}</li>
